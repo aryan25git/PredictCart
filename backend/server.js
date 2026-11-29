@@ -2,6 +2,10 @@
 require("dotenv").config();
 
 const express = require("express");
+const connectDB = require("./database");
+
+const app = express();
+
 let dbConnected = false;
 
 app.use(async (req, res, next) => {
@@ -22,14 +26,11 @@ const cors = require("cors");
 const helmet = require("helmet");
 const rateLimit = require("express-rate-limit");
 
-const connectDB = require("./database");
-connectDB();
 const searchHistory = require("./searchHistory");
 const understandIntent = require("./ai");
 const searchProducts = require("./searchEngine");
 const validateQuery = require("./validation");
 
-const app = express();
 
 // Security middleware
 app.use(helmet());
