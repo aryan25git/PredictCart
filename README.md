@@ -64,11 +64,10 @@ python3 -m http.server 5500
 Frontend: `http://localhost:5500`
 
 ## 🔍 Example Queries
-
-- black shoes under 3000
 - white sneakers under 2000
-- black shoes for college under 1500
+- laptop
 - headphones
+- black shoes under 3000
 
 ## 🎯 Vision
 
