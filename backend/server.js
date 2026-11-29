@@ -10,6 +10,7 @@ const searchHistory = require("./searchHistory");
 const understandIntent = require("./ai");
 const searchProducts = require("./searchEngine");
 const validateQuery = require("./validation");
+const { rezolveLookup } = require("./rezolve");
 
 const app = express();
 
@@ -62,14 +63,22 @@ app.post("/api/search", validateQuery, async (req, res) => {
 
         const intent = await understandIntent(query, previousIntent);
         const results = searchProducts(intent);
+        let rezolveData = null;
+
+        try {
+            rezolveData = await rezolveLookup(query);
+        } catch (error) {
+            console.error("Rezolve lookup unavailable:", error.message);
+       }
 
         searchHistory.addSearch(query, intent, results.length);
 
         res.json({
             success: true,
             intent,
-            products: results
-        });
+            products: results,
+            rezolve: rezolveData
+     });
 
     } catch (error) {
         console.error("Search error:", error);
