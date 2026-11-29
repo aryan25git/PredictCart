@@ -2,11 +2,28 @@
 require("dotenv").config();
 
 const express = require("express");
+let dbConnected = false;
+
+app.use(async (req, res, next) => {
+    try {
+        if (!dbConnected) {
+            await connectDB();
+            dbConnected = true;
+        }
+        next();
+    } catch (error) {
+        res.status(500).json({
+            success: false,
+            message: "Database connection failed"
+        });
+    }
+});
 const cors = require("cors");
 const helmet = require("helmet");
 const rateLimit = require("express-rate-limit");
 
 const connectDB = require("./database");
+connectDB();
 const searchHistory = require("./searchHistory");
 const understandIntent = require("./ai");
 const searchProducts = require("./searchEngine");
@@ -90,18 +107,4 @@ app.use((err, req, res, next) => {
 });
 
 // Start server after database connection
-async function startServer() {
-    try {
-        await connectDB();
-
-        app.listen(3000, () => {
-            console.log("PredictCart server running at http://localhost:3000");
-        });
-
-    } catch (error) {
-        console.error("Server startup failed:", error.message);
-        process.exit(1);
-    }
-}
-
-startServer();
+module.exports = app;
