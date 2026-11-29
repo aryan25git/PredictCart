@@ -1,10 +1,21 @@
-
 require("dotenv").config();
 
 const express = require("express");
+const cors = require("cors");
+const helmet = require("helmet");
+const rateLimit = require("express-rate-limit");
+
 const connectDB = require("./database");
+const searchHistory = require("./searchHistory");
+const understandIntent = require("./ai");
+const searchProducts = require("./searchEngine");
+const validateQuery = require("./validation");
 
 const app = express();
+
+app.use(helmet());
+app.use(cors());
+app.use(express.json());
 
 let dbConnected = false;
 
@@ -16,26 +27,14 @@ app.use(async (req, res, next) => {
         }
         next();
     } catch (error) {
+        console.error("Database connection error:", error.message);
+
         res.status(500).json({
             success: false,
             message: "Database connection failed"
         });
     }
 });
-const cors = require("cors");
-const helmet = require("helmet");
-const rateLimit = require("express-rate-limit");
-
-const searchHistory = require("./searchHistory");
-const understandIntent = require("./ai");
-const searchProducts = require("./searchEngine");
-const validateQuery = require("./validation");
-
-
-// Security middleware
-app.use(helmet());
-app.use(cors());
-app.use(express.json());
 
 const limiter = rateLimit({
     windowMs: 15 * 60 * 1000,
@@ -107,5 +106,4 @@ app.use((err, req, res, next) => {
     });
 });
 
-// Start server after database connection
 module.exports = app;
