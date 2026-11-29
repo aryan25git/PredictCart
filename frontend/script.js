@@ -190,7 +190,7 @@ async function searchProducts(query) {
     let aiIntent = null;
 
     try {
-        const response = await fetch("http://localhost:3000/api/search", {
+        const response = await fetch("https://predict-cart-ulb9.vercel.app/api/search", {
             method: "POST",
             headers: {
                 "Content-Type": "application/json"
