@@ -611,7 +611,7 @@ function openSignup() {
     authModal.style.display = "flex";
 
     authTitle.innerText = "Create Account";
-    authSubtitle.innerText = "Join AgentX today";
+    authSubtitle.innerText = "Join PredictCart today";
     authName.style.display = "block";
     authName.required = true;
     authSubmit.innerText = "Sign Up";
