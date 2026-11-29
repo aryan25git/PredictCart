@@ -1,0 +1,112 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PredictCart| AI Shopping Assistant</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <nav class="navbar">
+    <div class="logo">PredictCart</div>
+
+    <div class="nav-links">
+        <a href="#Home">Home</a>
+    </div>
+
+    <div class="nav-actions">
+        <span id="userGreeting"></span>
+        <button class="login-btn" onclick="openLogin()">Login</button>
+        <button class="signup-btn" onclick="openSignup()">Sign Up</button>
+    </div>
+</nav>
+    <section class="hero">
+        <div class="hero-content">
+            <p class="tag">✦ THE FUTURE OF SHOPPING</p>
+            <h1>Shopping that<br>thinks <span>ahead.</span></h1>
+            <p class="subtitle">
+                Your personal AI shopping Predictcart that understands
+                what you need, even before you search.
+            </p>
+            <a href="#discover" class="hero-btn">Explore Products ↗</a>
+        </div>
+    </section>
+
+    <section class="search-section" id="discover">
+        <h2>What are you looking for?</h2>
+        <p>Tell PredictCart what you need. We'll take it from there.</p>
+
+        <div class="search-box">
+            <input type="text" id="searchInput"
+            placeholder="e.g. Black shoes under ₹3000">
+
+            <button id="searchBtn">Search ✦</button>
+        </div>
+        <div id="aiStatus" class="ai-status"></div>
+        <div class="suggestions">
+            <button onclick="quickSearch('White sneakers')">White sneakers</button>
+            <button onclick="quickSearch('Laptop under 50000')">Laptops</button>
+            <button onclick="quickSearch('Smart watch under 5000')">Smart watches</button>
+            <button onclick="quickSearch('T-Shirt')">Shirts</button>
+            <button onclick="quickSearch('Bag')">Bags</button>
+        </div>
+
+        <div id="results">
+            <p class="welcome">✦ Your next favourite product awaits.</p>
+        </div>
+    </section>
+
+    <section class="about" id="about">
+        <h2>Not just a search.<br><span>A smarter experience.</span></h2>
+        <p>
+            PredictCart transforms ordinary shopping into an intelligent,
+            personalized experience. Your needs, our intelligence.
+        </p>
+    </section>
+   <section class="cart-section" id="cartSection">
+       <h2>Your Shopping Cart</h2>
+       <div id="cartList">
+          <p>Your cart is empty.</p>
+       </div>
+       <h3 id="cartTotal">Total: ₹0</h3>
+       <!-- WISHLIST SECTION -->
+       <section class="wishlist-section" id="wishlistSection">
+           <h2>Your Wishlist ❤️</h2>
+           <div id="wishlistList">
+               <p>Your wishlist is empty.</p>
+           </div>
+   </section>
+   </section>
+    <footer>
+        <div class="logo">PredictCart<span>X</span></div>
+        <p>Intelligence meets shopping.</p>
+        <p>© ARYAN 2026 PredictCart</p>
+    </footer>
+    <!-- AUTH MODAL -->
+<div class="auth-modal" id="authModal">
+    <div class="auth-box">
+        <button class="close-modal" onclick="closeAuth()">×</button>
+
+        <h2 id="authTitle">Welcome Back</h2>
+        <p id="authSubtitle">Login to your PredictCart account</p>
+
+        <form id="authForm">
+            <input type="text" id="authName" placeholder="Full Name" style="display:none">
+
+            <input type="email" id="authEmail" placeholder="Email Address" required>
+
+            <input type="password" id="authPassword" placeholder="Password" required>
+
+            <button type="submit" id="authSubmit">Login</button>
+        </form>
+
+        <p class="auth-switch" id="authSwitch">
+            Don't have an account?
+            <span onclick="openSignup()">Sign Up</span>
+        </p>
+    </div>
+</div>
+    <script src="script.js" defer></script>
+</body>
+</html>
