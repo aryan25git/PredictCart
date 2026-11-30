@@ -12,6 +12,7 @@ PredictCart is an AI-powered intelligent shopping search prototype that understa
 - **Backend API:** REST API built using Node.js and Express.
 - **Database Integration:** MongoDB connectivity.
 - **Security:** Helmet middleware, CORS and rate limiting.
+- **External Product Enrichment (Rezolve API):**           Integrates an external product-enrichment API to retrieve additional product information when available.
 
 ## 🧠 How It Works
 
